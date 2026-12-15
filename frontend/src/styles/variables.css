@@ -1,0 +1,16 @@
+:root {
+  --brand-dark: #211D21;
+  --brand-light: #FFFBF2;
+  --brand-primary: #C10206;
+  --brand-secondary: #DFE2DB;
+  --color-text: var(--brand-dark);
+  --color-background: var(--brand-light);
+  --color-surface: var(--brand-secondary);
+  --color-primary: var(--brand-primary);
+  --color-on-primary: var(--brand-light);
+  --font-family: Inter, Arial, sans-serif;
+  --container-max: 1280px;
+  --radius-pill: 9999px;
+  --radius-card: 16px;
+  --space: 24px;
+}
