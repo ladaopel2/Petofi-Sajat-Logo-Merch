@@ -1,3 +1,8 @@
+import HeroCarousel from '../components/home/HeroCarousel';
+import CategoryGrid from '../components/home/CategoryGrid';
+import LatestProducts from '../components/home/LatestProducts';
+import Newsletter from '../components/home/Newsletter';
+import './home.css';
 export default function Home() {
-  return <main className="container"><section className="hero"><h1>PrintORA</h1><p>Viseld önmagad. Alkoss szabadon.</p><p>A webshop fejlesztés alatt áll.</p></section></main>;
+  return <main className="container home-page"><HeroCarousel /><CategoryGrid /><LatestProducts /><Newsletter /></main>;
 }
