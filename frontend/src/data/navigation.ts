@@ -8,5 +8,5 @@ export const footerLinks = [
   ['adatkezeles', 'Adatkezelési tájékoztató'], ['aszf', 'ÁSZF'],
   ['rolunk', 'Rólunk'], ['suti-tajekoztato', 'Süti tájékoztató'],
   ['szallitas-es-visszakuldes', 'Szállítás és visszaküldés'],
-  ['gyik', 'GYIK'], ['kapcsolat', 'Kapcsolat'], ['merettablazat', 'Mérettáblázat']
+  ['gyik', 'GYIK'], ['kapcsolat', 'Kapcsolat'], ['merettablazat', 'Mérettáblázat'], ['impresszum', 'Impresszum']
 ] as const;
