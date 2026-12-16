@@ -50,7 +50,7 @@ export default function ProductDetail({ product, onAdd }: { product: Product; on
     if ((sizes.length && !size) || (colors.length && !color)) { setError('Válaszd ki a szükséges méretet és színt.'); return; }
     if (kind==='image' && !artwork) { setError('Válassz egy képfájlt.'); return; }
     if (kind==='text' && !text.trim()) { setError('Add meg a feliratot.'); return; }
-    if (!Number.isInteger(quantity) || quantity<1 || quantity>Math.min(99,product.stock??99)) { setError('A mennyiség 1 és 99 közötti egész szám legyen.'); return; }
+    if (!Number.isInteger(quantity) || quantity<1 || quantity>Math.min(99,product.stock??99)) { setError('A mennyiség legyen pozitív egész szám, legfeljebb az elérhető készlet és 99 darab.'); return; }
     const added=onAdd({id:crypto.randomUUID(), productId:product.id,name:product.name,unitPrice:product.price,quantity,size:size||undefined,color:color||undefined,artwork:kind==='image'?artwork??undefined:undefined,personalization:kind==='text'?{text:text.trim(),font,color:ink}:undefined});
     if(!added){setError('Nincs elegendő készlet.');return;}
     setMessage('A termék bekerült a demó kosárba.');
@@ -68,7 +68,7 @@ export default function ProductDetail({ product, onAdd }: { product: Product; on
       <section><h1>{product.name}</h1><p>{product.description}</p><p className="detail-price">{money(product.price)}</p><p className="detail-note">Demóár, adóval együtt.</p>
         <form className="detail-form" onSubmit={submit} onChange={()=>setMessage('')}>
           {!!colors.length && <label>Szín<select required value={color} onChange={e=>setColor(e.target.value)}><option value="">Válassz színt</option>{colors.map(c=><option key={c}>{c}</option>)}</select></label>}
-          {!!sizes.length && <><label>Méret<select required value={size} onChange={e=>setSize(e.target.value)}><option value="">Válassz méretet</option>{sizes.map(s=><option key={s}>{s}</option>)}</select></label><a href="#/merettablazat">Mérettáblázat</a></>}
+          {!!sizes.length && <><label>Méret<select required value={size} onChange={e=>setSize(e.target.value)}><option value="">Válassz méretet</option>{sizes.map(s=><option key={s}>{s}</option>)}</select></label><a href="#/merettablazat" target="_blank" rel="noopener noreferrer">Mérettáblázat</a></>}
           {kind==='image' && <><label>Saját minta (PNG vagy SVG, max. 5 MB)<input type="file" accept=".png,.svg,image/png,image/svg+xml" onChange={e=>chooseFile(e.target.files?.[0])}/></label><p className="detail-note">A fájl csak a böngésző memóriájában marad. Ne használj bizalmas képet.</p></>}
           {kind==='text' && <><label>Felirat<textarea required maxLength={60} value={text} onChange={e=>setText(e.target.value)}/></label><label>Betűtípus<select value={font} onChange={e=>setFont(e.target.value)}>{['Arial','Georgia','monospace'].map(f=><option key={f}>{f}</option>)}</select></label><label>Felirat színe<input type="color" value={ink} onChange={e=>setInk(e.target.value)}/></label></>}
           {kind==='voucher' && <p>Névérték: {money(product.price)}. Bemutató utalvány, nem váltható be.</p>}

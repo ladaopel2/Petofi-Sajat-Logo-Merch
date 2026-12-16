@@ -1,4 +1,4 @@
-import { useStore, publicProducts } from '../../data/admin';
+import { useStore } from '../../data/admin';
 import { useEffect, useRef, useState } from 'react';
 import './layout.css';
 

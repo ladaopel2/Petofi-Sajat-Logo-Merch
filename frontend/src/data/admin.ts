@@ -3,7 +3,7 @@ import { products } from './products';
 import { categories } from './navigation';
 import type { Product } from './products';
 export type Coupon={code:string;amount:number;active:boolean};
-export type ManagedOrder={id:string;total:number;count:number;status:string};
+export type ManagedOrder={id:string;total:number;count:number;status:string;lines:{productId:string;quantity:number}[]};
 export type Store={products:Product[];categories:[string,string][];coupons:Coupon[];orders:ManagedOrder[]};
 export const initialStore:Store={products:products.map(p=>({...p,stock:20})),categories:categories.map(([a,b])=>[a,b]),coupons:[{code:'DEMO5000',amount:5000,active:true}],orders:[]};
 export const StoreContext=createContext<Store>(initialStore);

@@ -11,3 +11,4 @@ main { flex: 1; padding-block: 48px; }
 .hero { background: var(--color-surface); border-radius: var(--radius-card); padding: clamp(24px, 6vw, 80px); }
 .notice { text-align: center; padding: 8px; font-size: .875rem; }
 @media (max-width: 600px) { :root { --space: 16px; } main { padding-block: 24px; } }
+main{overflow-wrap:anywhere;min-width:0}button:disabled{cursor:not-allowed}img{max-width:100%}input,select,textarea{max-width:100%}
