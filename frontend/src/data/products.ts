@@ -1,8 +1,7 @@
 // Bemutató adatok a wireframe alapján, nem valódi készlet.
-import type { categories } from './navigation';
-export type Category = typeof categories[number][0];
+export type Category = string;
 export type ProductKind = 'clothing' | 'simple' | 'color' | 'image' | 'text' | 'voucher';
-export type Product = { kind?: ProductKind; sizes?: readonly string[]; colors?: readonly string[]; id: string; name: string; description: string; price: number; category: Category };
+export type Product = { stock?: number; sale?: number; kind?: ProductKind; sizes?: readonly string[]; colors?: readonly string[]; id: string; name: string; description: string; price: number; category: Category };
 export const latestProducts: readonly Product[] = [
   { id: 'mintas-polo', name: 'Mintás póló', description: 'Pamut, egyedi nyomat.', price: 4990, category: 'polok' },
   { id: 'premium-pulover', name: 'Prémium pulóver', description: 'Puha, kényelmes viselet.', price: 9990, category: 'puloverek' },

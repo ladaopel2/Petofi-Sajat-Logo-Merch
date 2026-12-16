@@ -1,9 +1,8 @@
+import { useStore, publicProducts } from '../data/admin';
 import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
-import { products } from '../data/products';
 import type { Product, ProductKind } from '../data/products';
 import type { CartItem } from '../data/cart';
-import { categories } from '../data/navigation';
 import ProductCard from '../components/home/ProductCard';
 import './home.css';
 import './product-detail.css';
@@ -16,7 +15,8 @@ function kindOf(p: Product): ProductKind {
   return 'simple';
 }
 const money = (n: number) => n.toLocaleString('hu-HU') + ' Ft';
-export default function ProductDetail({ product, onAdd }: { product: Product; onAdd: (item: CartItem) => void }) {
+export default function ProductDetail({ product, onAdd }: { product: Product; onAdd: (item: CartItem) => boolean }) {
+  const store=useStore(); const categories=store.categories; const products=publicProducts(store);
   const kind = kindOf(product);
   const sizes = product.sizes ?? (kind === 'clothing' ? ['S','M','L','XL','XXL'] : []);
   const colors = product.colors ?? (kind === 'clothing' || kind === 'color' ? ['Fekete','Fehér','Piros'] : []);
@@ -50,8 +50,9 @@ export default function ProductDetail({ product, onAdd }: { product: Product; on
     if ((sizes.length && !size) || (colors.length && !color)) { setError('Válaszd ki a szükséges méretet és színt.'); return; }
     if (kind==='image' && !artwork) { setError('Válassz egy képfájlt.'); return; }
     if (kind==='text' && !text.trim()) { setError('Add meg a feliratot.'); return; }
-    if (!Number.isInteger(quantity) || quantity<1 || quantity>99) { setError('A mennyiség 1 és 99 közötti egész szám legyen.'); return; }
-    onAdd({id:crypto.randomUUID(), productId:product.id,name:product.name,unitPrice:product.price,quantity,size:size||undefined,color:color||undefined,artwork:kind==='image'?artwork??undefined:undefined,personalization:kind==='text'?{text:text.trim(),font,color:ink}:undefined});
+    if (!Number.isInteger(quantity) || quantity<1 || quantity>Math.min(99,product.stock??99)) { setError('A mennyiség 1 és 99 közötti egész szám legyen.'); return; }
+    const added=onAdd({id:crypto.randomUUID(), productId:product.id,name:product.name,unitPrice:product.price,quantity,size:size||undefined,color:color||undefined,artwork:kind==='image'?artwork??undefined:undefined,personalization:kind==='text'?{text:text.trim(),font,color:ink}:undefined});
+    if(!added){setError('Nincs elegendő készlet.');return;}
     setMessage('A termék bekerült a demó kosárba.');
   }
   return <main className="container detail-page">
@@ -71,10 +72,10 @@ export default function ProductDetail({ product, onAdd }: { product: Product; on
           {kind==='image' && <><label>Saját minta (PNG vagy SVG, max. 5 MB)<input type="file" accept=".png,.svg,image/png,image/svg+xml" onChange={e=>chooseFile(e.target.files?.[0])}/></label><p className="detail-note">A fájl csak a böngésző memóriájában marad. Ne használj bizalmas képet.</p></>}
           {kind==='text' && <><label>Felirat<textarea required maxLength={60} value={text} onChange={e=>setText(e.target.value)}/></label><label>Betűtípus<select value={font} onChange={e=>setFont(e.target.value)}>{['Arial','Georgia','monospace'].map(f=><option key={f}>{f}</option>)}</select></label><label>Felirat színe<input type="color" value={ink} onChange={e=>setInk(e.target.value)}/></label></>}
           {kind==='voucher' && <p>Névérték: {money(product.price)}. Bemutató utalvány, nem váltható be.</p>}
-          <label>Mennyiség<input type="number" min="1" max="99" step="1" required value={quantity||''} onChange={e=>setQuantity(Number(e.target.value))}/></label>
+          <label>Mennyiség<input type="number" min="1" max={Math.min(99,product.stock??99)} step="1" required value={quantity||''} onChange={e=>setQuantity(Number(e.target.value))}/></label>
           <strong>Összesen: {money(product.price*(Number.isInteger(quantity)&&quantity>=1&&quantity<=99?quantity:0))}</strong>
           {error && <p role="alert" className="detail-error">{error}</p>}
-          <button className="home-button" type="submit">Kosárba helyezés</button>
+          <p>Készlet: {product.stock??0} db (demó)</p><button disabled={!product.stock} className="home-button" type="submit">Kosárba helyezés</button>
           <p role="status">{message}</p>{message && <a href="#/kosar">Kosár megtekintése</a>}
         </form>
       </section>

@@ -1,8 +1,9 @@
+import { useStore, publicProducts } from '../../data/admin';
 import { useEffect, useRef, useState } from 'react';
-import { categories } from '../../data/navigation';
 import './layout.css';
 
 export default function Header() {
+  const {categories}=useStore();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const wrapper = useRef<HTMLElement>(null);
@@ -35,7 +36,7 @@ export default function Header() {
     <nav id="category-menu" className="category-menu" aria-label="Termékkategóriák" hidden={!open}>
       <label htmlFor="category-search">Keresés</label>
       <input ref={search} id="category-search" type="search" placeholder="Keresés a kategóriák között" value={query} onChange={event => setQuery(event.target.value)} />
-      <div className="menu-account"><a href="#/fiok" onClick={() => setOpen(false)}>Fiók</a><a href="#/kosar" onClick={() => setOpen(false)}>Kosár</a></div>
+      <div className="menu-account"><a href="#/admin" onClick={()=>setOpen(false)}>Admin demó</a><a href="#/fiok" onClick={() => setOpen(false)}>Fiók</a><a href="#/kosar" onClick={() => setOpen(false)}>Kosár</a></div>
       <ul><li><a href="#/termekek" onClick={() => setOpen(false)}>Összes termék</a></li>{matches.map(([slug, name]) => <li key={slug}><a href={'#/kategoria/' + slug} onClick={() => setOpen(false)}>{name}</a></li>)}</ul>
       {matches.length === 0 && <p role="status">Nincs egyező kategória.</p>}
     </nav>

@@ -1,6 +1,5 @@
+import { useStore, publicProducts } from '../data/admin';
 import { useState } from 'react';
-import { categories } from '../data/navigation';
-import { products } from '../data/products';
 import type { Category } from '../data/products';
 import ProductCard from '../components/home/ProductCard';
 import './home.css';
@@ -8,6 +7,7 @@ import './catalog.css';
 
 const normalize = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 export default function Catalog({ category }: { category?: Category }) {
+  const store=useStore(); const categories=store.categories; const products=publicProducts(store);
   const [query, setQuery] = useState('');
   const [min, setMin] = useState('');
   const [max, setMax] = useState('');
